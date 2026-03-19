@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Gửi Người Thương ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a1a1a; /* Nền tối để nổi bật hiệu ứng */
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        /* Khung thư giữa màn hình */
+        .envelope {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff4d6d;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+
+        /* Hiệu ứng trái tim khi di chuột */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: moveHeart 2s ease-out forwards;
+        }
+
+        @keyframes moveHeart {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope">
+        <h1 id="title">Loading Love...</h1>
+        <div class="message" id="typewriter"></div>
+    </div>
+
+    <script>
+        // 1. Hiệu ứng gõ chữ tự động
+        const text = "Chào cậu, Valentine này mình không tặng hoa, mình tặng cậu 'mấy dòng code' này... Chúc cậu luôn rạng rỡ, xinh đẹp và hạnh phúc nhé! ❤️";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            } else {
+                document.getElementById("title").innerText = "Happy Valentine!";
+            }
+        }
+        window.onload = typeWriter;
+
+        // 2. Hiệu ứng tạo trái tim khi di chuột
+        document.addEventListener('mousemove', function(e) {
+            let heart = document.createElement('span');
+            heart.className = 'heart-particle';
+            heart.innerHTML = '❤️';
+            heart.style.left = e.pageX + 'px';
+            heart.style.top = e.pageY + 'px';
+
+            // Tạo hướng bay ngẫu nhiên cho trái tim
+            let x = (Math.random() - 0.5) * 200;
+            let y = (Math.random() - 0.5) * 200;
+            heart.style.setProperty('--x', x + 'px');
+            heart.style.setProperty('--y', y + 'px');
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
